@@ -1,0 +1,96 @@
+/* ---------- Dropdowns, all screens ---------- */
+/* The repeated [id] outranks Elementor's own display: none on the panel. */
+.elementor [id^="lui-menu"][id].is-open > :last-child,
+.elementor-editor-active [id^="lui-menu"][id][id]:hover > :last-child {
+	display: flex;
+}
+
+/* Invisible bridge over the gap, so the panel stays open in the editor while the mouse moves down to it. */
+.elementor-editor-active [id^="lui-menu"] > :last-child::before {
+	content: "";
+	position: absolute;
+	inset: -10px 0 100% 0;
+}
+
+.elementor #lui-nav a {
+	border-radius: 8px;
+	transition: background-color 0.15s;
+}
+
+.elementor #lui-nav a:hover,
+.elementor #lui-nav a[aria-expanded="true"] {
+	background-color: rgba(250, 250, 250, 0.06);
+}
+
+.elementor #lui-nav a:focus-visible,
+.elementor #lui-burger:focus-visible {
+	outline: 2px solid #fdba74;
+	outline-offset: -2px;
+}
+
+.elementor [id^="lui-menu"] > :first-child svg { transition: transform 0.3s; }
+.elementor [id^="lui-menu"] > [aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* ---------- Hamburger button ---------- */
+.elementor #lui-burger {
+	cursor: pointer;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.elementor #lui-burger > * { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; }
+.elementor #lui-burger[aria-expanded="true"] > :nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.elementor #lui-burger[aria-expanded="true"] > :nth-child(2) { opacity: 0; transform: scaleX(0.3); }
+.elementor #lui-burger[aria-expanded="true"] > :nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Mobile menu: same width as Elementor's mobile breakpoint ---------- */
+@media (max-width: 767px) {
+	/* The menu hangs from the header, not from the rows around it. */
+	.elementor #top > *,
+	.elementor #top > * > * { position: static; }
+
+	.elementor #lui-nav.is-open {
+		display: flex;
+		position: absolute;
+		inset: 100% 0 auto 0;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+		width: 100%;
+		max-height: calc(100dvh - 100%);
+		padding: 8px 16px 20px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background-color: #09090b;
+		box-shadow: 0 1px 0 0 rgba(250, 250, 250, 0.1), 0 24px 40px 0 rgba(0, 0, 0, 0.6);
+	}
+
+	.elementor #lui-nav [id^="lui-menu"] { width: 100%; }
+
+	.elementor #lui-nav > a,
+	.elementor #lui-nav [id^="lui-menu"] > a {
+		width: 100%;
+		justify-content: space-between;
+		padding: 13px 12px;
+	}
+
+	.elementor #lui-nav > a > *,
+	.elementor #lui-nav [id^="lui-menu"] > a > * { font-size: 16px; }
+
+	/* Dropdown panels become part of the list. */
+	.elementor #lui-nav [id^="lui-menu"] > :last-child {
+		position: static;
+		width: 100%;
+		padding: 4px 0 8px 12px;
+		background: none;
+		box-shadow: none;
+	}
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+	.elementor [id^="lui-menu"].is-open > :last-child { animation: lui-menu-in 0.16s ease-out; }
+}
+
+@keyframes lui-menu-in {
+	from { opacity: 0; transform: translateY(-6px); }
+}

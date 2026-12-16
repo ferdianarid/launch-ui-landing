@@ -1,0 +1,70 @@
+/* Old browsers and visitors who ask for less motion keep the still shine from the design. */
+@supports (offset-path: rect(0 auto auto 0 round 12px)) and (mask-composite: exclude) {
+	@media (prefers-reduced-motion: no-preference) {
+		/* The element becomes a thin ring that covers only the card border. The extra [id] outranks Elementor's own rules. */
+		.elementor [id^="lui-shine"][id] {
+			--lui-shine-time: 8s;
+			--lui-shine-size: 280px;
+			--lui-shine-line: 1.5px;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			box-sizing: border-box;
+			padding: var(--lui-shine-line);
+			border-radius: 12px;
+			background-size: 0 0;
+			background-repeat: no-repeat;
+			pointer-events: none;
+			mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+		}
+
+		/* The light itself: follows the border and reuses the gradient set in Elementor. */
+		.elementor [id^="lui-shine"][id]::before {
+			content: "";
+			position: absolute;
+			width: var(--lui-shine-size);
+			height: var(--lui-shine-size);
+			background-image: inherit;
+			/* Soft in every direction, so the light has no cut end while it turns a corner. */
+			mask: radial-gradient(closest-side, #000, transparent);
+			offset-path: rect(0 auto auto 0 round 12px);
+			offset-anchor: center;
+			offset-rotate: auto;
+			animation: lui-shine var(--lui-shine-time) linear infinite;
+		}
+
+		/* Cards run out of step, so the three lights do not move as one block. */
+		.elementor #lui-shine-pro::before { animation-delay: calc(var(--lui-shine-time) * -0.33); }
+		.elementor #lui-shine-team::before { animation-delay: calc(var(--lui-shine-time) * -0.66); }
+	}
+}
+
+@keyframes lui-shine {
+	from { offset-distance: 0%; }
+	to { offset-distance: 100%; }
+}
+
+/* Hero: the light behind the mockup drifts slowly from side to side ("lui-drift" IDs). */
+@media (prefers-reduced-motion: no-preference) {
+	.elementor [id^="lui-drift"] {
+		--lui-drift-time: 5s; /* one way */
+		/* As far as the light can go without showing beside the mockup, at any screen width. */
+		--lui-drift-shift: calc(86px + 0.075 * min(100vw, 1312px));
+		will-change: translate, scale;
+		/* Starts halfway: centred and full width, exactly as in the design. */
+		animation:
+			lui-drift-move var(--lui-drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--lui-drift-time) * -0.5) infinite alternate,
+			lui-drift-size var(--lui-drift-time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--lui-drift-time) * -0.5) infinite alternate;
+	}
+}
+
+@keyframes lui-drift-move {
+	from { translate: var(--lui-drift-shift) 0; }
+	to { translate: calc(var(--lui-drift-shift) * -1) 0; }
+}
+
+/* Narrower at the ends, but only so much that both edges keep moving the same way as the light. */
+@keyframes lui-drift-size {
+	0%, 100% { scale: 0.85 1; }
+	50% { scale: 1 1; }
+}

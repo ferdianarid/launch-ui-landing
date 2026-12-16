@@ -1,0 +1,46 @@
+/* Higher specificity than Elementor's ".elementor .e-xxxx" rules on purpose. */
+.elementor [id^="lui-marquee"].lui-marquee {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	gap: 0;
+	overflow: hidden;
+}
+
+/* Logos fade out at both edges; the testimonials already have their own fades in Elementor. */
+.elementor #lui-marquee-logos.lui-marquee {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.lui-marquee__track {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: inherit;
+	gap: var(--lui-marquee-gap);
+	padding-inline-end: var(--lui-marquee-gap);
+	animation: lui-marquee var(--lui-marquee-time, 40s) linear infinite;
+}
+
+.lui-marquee__track > * {
+	flex-shrink: 0;
+}
+
+.lui-marquee[id$="reverse"] .lui-marquee__track {
+	animation-direction: reverse;
+}
+
+.lui-marquee:hover .lui-marquee__track,
+.lui-marquee:focus-within .lui-marquee__track {
+	animation-play-state: paused;
+}
+
+@keyframes lui-marquee {
+	to { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Visitors who ask for less motion get a still row that can be scrolled by hand. */
+@media (prefers-reduced-motion: reduce) {
+	.elementor [id^="lui-marquee"].lui-marquee { overflow-x: auto; }
+	.lui-marquee__track { animation: none; }
+	.lui-marquee__track[aria-hidden] { display: none; }
+}

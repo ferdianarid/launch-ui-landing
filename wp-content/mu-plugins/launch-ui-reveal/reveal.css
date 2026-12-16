@@ -1,0 +1,11 @@
+/* .lui-wait: from the first paint until reveal.js has picked its blocks. .lui-unseen: a block that has not been shown yet. */
+.lui-wait #top,
+.lui-wait .lui-container > *,
+.lui-wait footer,
+.lui-unseen {
+	opacity: 0;
+}
+
+@media print {
+	.lui-unseen { opacity: 1; }
+}

@@ -1,0 +1,114 @@
+/* Everything waits until its card is on screen (.lui-live is added by bento.js). */
+.lui-anim,
+.lui-anim *,
+.lui-anim *::after,
+#lui-chat > * { animation-play-state: paused !important; }
+
+.lui-live .lui-anim,
+.lui-live .lui-anim *,
+.lui-live .lui-anim *::after,
+.lui-live #lui-chat > * { animation-play-state: running !important; }
+
+.lui-anim { pointer-events: none; }
+
+/* ---------- You're in control: light runs outward over the rings, the disc breathes ---------- */
+.lui-ring {
+	fill: none;
+	stroke: #fdba74;
+	opacity: 0;
+	animation: lui-ring 3.6s ease-out infinite;
+	animation-delay: calc(var(--i) * 0.13s);
+}
+
+@keyframes lui-ring {
+	0% { opacity: 0; }
+	12% { opacity: var(--peak); }
+	50%, 100% { opacity: 0; }
+}
+
+/* Screen keeps the white logo white while the disc lights up. */
+svg.lui-anim { mix-blend-mode: screen; }
+
+.lui-disc { opacity: 0; animation: lui-disc 3.6s ease-in-out infinite; }
+
+@keyframes lui-disc {
+	0%, 45%, 100% { opacity: 0; }
+	8% { opacity: 1; }
+}
+
+/* ---------- Fits right into your stack: tiles float and light up in turn ---------- */
+.lui-tile-cut {
+	position: absolute;
+	width: 92px;
+	height: 92px;
+	background-size: 544px 312px;
+	animation: lui-float 5s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+	will-change: transform;
+}
+
+.lui-tile-cut::after {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	border-radius: 12px;
+	background: radial-gradient(circle, rgba(251, 146, 60, 0.55), rgba(251, 146, 60, 0.12) 70%);
+	box-shadow: inset 0 0 0 1px rgba(253, 186, 116, 0.45);
+	mix-blend-mode: screen;
+	opacity: 0;
+	animation: lui-glow 7.5s ease-in-out calc(var(--i) * 1.5s) infinite;
+}
+
+@keyframes lui-float {
+	from { transform: translateY(5px); }
+	to { transform: translateY(-5px); }
+}
+
+@keyframes lui-glow {
+	0%, 26%, 100% { opacity: 0; }
+	10% { opacity: 1; }
+}
+
+/* ---------- Data-agnostic: the conversation plays out, 10 seconds a round ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	#lui-chat > * { animation: 10s cubic-bezier(0.4, 0, 0.2, 1) infinite both; }
+	#lui-chat > :nth-child(1) { animation-name: lui-chat-1; }
+	#lui-chat > :nth-child(5) { animation-name: lui-chat-2; }
+	#lui-chat > :nth-child(6) { animation-name: lui-chat-3; }
+	#lui-chat > :nth-child(2),
+	#lui-chat > :nth-child(3),
+	#lui-chat > :nth-child(4) { animation-name: lui-sofia; }
+	#lui-chat > :nth-child(7),
+	#lui-chat > :nth-child(8) { animation-name: lui-erik; }
+}
+
+@keyframes lui-chat-1 {
+	0%, 6% { opacity: 0; transform: translateY(10px) scale(0.96); }
+	11%, 92% { opacity: 1; transform: none; }
+	97%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes lui-chat-2 {
+	0%, 34% { opacity: 0; transform: translateY(10px) scale(0.96); }
+	39%, 92% { opacity: 1; transform: none; }
+	97%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes lui-chat-3 {
+	0%, 60% { opacity: 0; transform: translateY(10px) scale(0.96); }
+	65%, 92% { opacity: 1; transform: none; }
+	97%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes lui-sofia {
+	0% { transform: translate(64px, 34px); }
+	8%, 26% { transform: none; }
+	44%, 62% { transform: translate(38px, 14px); }
+	84%, 100% { transform: translate(64px, 34px); }
+}
+
+@keyframes lui-erik {
+	0%, 14% { transform: translate(-44px, -6px); }
+	32%, 44% { transform: none; }
+	56%, 76% { transform: translate(52px, -10px); }
+	96%, 100% { transform: translate(-44px, -6px); }
+}

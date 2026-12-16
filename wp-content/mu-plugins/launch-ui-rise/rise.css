@@ -1,0 +1,28 @@
+/* rise.js adds .lui-below at page load and .lui-risen when the box scrolls into view. Without them nothing is hidden. */
+#lui-rise {
+	--lui-rise-time: 2.8s;
+	--lui-rise-from: 62%; /* how far below its place the planet starts, as a share of its height */
+}
+
+#lui-rise.lui-below > :nth-child(1) {
+	opacity: 0;
+	transform: translateY(160px) scale(0.45, 0.3);
+}
+
+#lui-rise.lui-below > :nth-child(2) {
+	opacity: 0;
+	transform: translateY(var(--lui-rise-from));
+}
+
+/* The planet comes up first and slows down as it arrives; the glow follows and spreads behind it. */
+#lui-rise.lui-risen > :nth-child(2) {
+	transition:
+		transform var(--lui-rise-time) cubic-bezier(0.25, 0.5, 0.25, 1),
+		opacity calc(var(--lui-rise-time) * 0.4) ease-out;
+}
+
+#lui-rise.lui-risen > :nth-child(1) {
+	transition:
+		transform var(--lui-rise-time) cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--lui-rise-time) * 0.2),
+		opacity var(--lui-rise-time) ease-in-out calc(var(--lui-rise-time) * 0.2);
+}

@@ -1,0 +1,104 @@
+/* The form inside the sign-in and sign-up cards. Every rule starts with .elementor .lui-… to outrank the theme's form styles. */
+.elementor .lui-account,
+.elementor .lui-signed-in {
+	--lui-a-text: #fafafa;
+	--lui-a-muted: #a1a1aa;
+	--lui-a-ember: #fb923c;
+	--lui-a-error: #fca5a5;
+	font: 400 14px/20px Inter, system-ui, sans-serif;
+	color: var(--lui-a-text);
+	width: 100%;
+}
+
+.elementor .lui-account { display: grid; gap: 20px; margin: 0; }
+.elementor .lui-account p, .elementor .lui-signed-in p { margin: 0; }
+.elementor .lui-field { display: grid; gap: 8px; }
+.elementor .lui-field label { font-weight: 500; }
+.elementor .lui-input { position: relative; }
+
+.elementor .lui-account .lui-input input {
+	box-sizing: border-box;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	font: 400 16px/24px Inter, system-ui, sans-serif; /* 16px: iPhones zoom in on smaller fields */
+	color: var(--lui-a-text);
+	background: rgb(250 250 250 / 0.04);
+	border: 1px solid rgb(250 250 250 / 0.14);
+	border-radius: 8px;
+	outline: none;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.elementor .lui-account .lui-input input[type="password"], .elementor .lui-account .lui-input:has(.lui-eye) input { padding-right: 48px; }
+.elementor .lui-account .lui-input input::placeholder { color: #8b8b94; opacity: 1; }
+.elementor .lui-account .lui-input input:hover { border-color: rgb(250 250 250 / 0.24); }
+.elementor .lui-account .lui-input input:focus { border-color: var(--lui-a-ember); box-shadow: 0 0 0 3px rgb(251 146 60 / 0.22); }
+.elementor .lui-account .lui-input input[aria-invalid="true"] { border-color: #f87171; }
+/* Chrome paints filled-in fields light blue otherwise. */
+.elementor .lui-account .lui-input input:-webkit-autofill {
+	-webkit-text-fill-color: var(--lui-a-text);
+	caret-color: var(--lui-a-text);
+	box-shadow: inset 0 0 0 100px #19191c;
+}
+
+.elementor .lui-account .lui-eye {
+	position: absolute;
+	inset: 2px 2px 2px auto;
+	width: 40px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	color: var(--lui-a-muted);
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.elementor .lui-account .lui-eye[hidden] { display: none; }
+.elementor .lui-account .lui-eye:hover { color: var(--lui-a-text); }
+.elementor .lui-eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.elementor .lui-eye[aria-pressed="false"] .lui-eye-off { display: none; }
+
+.elementor .lui-note { font-size: 13px; color: var(--lui-a-muted); }
+.elementor .lui-account .lui-note-error { color: var(--lui-a-error); }
+.elementor .lui-alert {
+	padding: 10px 14px;
+	color: var(--lui-a-error);
+	background: rgb(248 113 113 / 0.08);
+	border: 1px solid rgb(248 113 113 / 0.3);
+	border-radius: 8px;
+}
+
+.elementor .lui-ok { color: #86efac; background: rgb(74 222 128 / 0.07); border-color: rgb(74 222 128 / 0.28); }
+
+.elementor .lui-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.elementor .lui-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.elementor .lui-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--lui-a-ember); }
+.elementor .lui-row a, .elementor .lui-note a, .elementor .lui-signed-in a { color: #fdba74; text-decoration: none; }
+.elementor .lui-row a:hover, .elementor .lui-note a:hover, .elementor .lui-signed-in a:hover { text-decoration: underline; }
+
+.elementor .lui-account .lui-submit {
+	width: 100%;
+	height: 44px;
+	padding: 0 16px;
+	font: 500 15px/20px Inter, system-ui, sans-serif;
+	color: #18181b;
+	background: linear-gradient(180deg, #fafafa, rgb(250 250 250 / 0.8));
+	border: 0;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: opacity 0.2s;
+}
+.elementor .lui-account .lui-submit:hover { opacity: 0.88; }
+.elementor .lui-account .lui-submit[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.elementor .lui-account :is(button, a, input[type="checkbox"]):focus-visible, .elementor .lui-signed-in a:focus-visible { outline: 2px solid var(--lui-a-ember); outline-offset: 2px; }
+
+/* The same button as a link. */
+.elementor .lui-account a.lui-submit { box-sizing: border-box; display: grid; place-items: center; text-decoration: none; }
+
+.elementor .lui-trap { position: absolute; left: -9999px; }
+
+.elementor .lui-signed-in { display: grid; gap: 8px; text-align: center; }
+.elementor .lui-signed-in a { margin: 0 10px; }
+.elementor .lui-signed-in + .lui-account { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgb(250 250 250 / 0.1); }
